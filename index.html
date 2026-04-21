@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Проверка вашей уникальной цифры</title>
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family: Arial, sans-serif;
+    }
+
+    body{
+        background:#032b14;
+        color:white;
+        height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        overflow:hidden;
+    }
+
+    /* Экран загрузки */
+    #loader{
+        position:fixed;
+        inset:0;
+        background:#021d0e;
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+        align-items:center;
+        z-index:999;
+    }
+
+    .spinner{
+        width:70px;
+        height:70px;
+        border:6px solid rgba(255,255,255,0.15);
+        border-top:6px solid #00ff88;
+        border-radius:50%;
+        animation:spin 1s linear infinite;
+        margin-bottom:20px;
+    }
+
+    @keyframes spin{
+        100%{transform:rotate(360deg);}
+    }
+
+    .box{
+        background:rgba(255,255,255,0.05);
+        padding:35px;
+        border-radius:18px;
+        width:90%;
+        max-width:420px;
+        text-align:center;
+        box-shadow:0 0 25px rgba(0,255,120,0.15);
+        display:none;
+        animation:fade 1s ease;
+    }
+
+    @keyframes fade{
+        from{opacity:0; transform:translateY(20px);}
+        to{opacity:1; transform:translateY(0);}
+    }
+
+    h1{
+        margin-bottom:20px;
+        color:#00ff99;
+    }
+
+    input{
+        width:100%;
+        padding:14px;
+        border:none;
+        border-radius:10px;
+        font-size:18px;
+        margin-bottom:15px;
+        outline:none;
+        text-align:center;
+    }
+
+    button{
+        width:100%;
+        padding:14px;
+        border:none;
+        border-radius:10px;
+        background:#00aa55;
+        color:white;
+        font-size:18px;
+        cursor:pointer;
+        transition:0.3s;
+    }
+
+    button:hover{
+        background:#00cc66;
+    }
+
+    #result{
+        margin-top:18px;
+        font-size:16px;
+        line-height:1.5;
+    }
+
+    .success{color:#00ff88;}
+    .error{color:#ff5555;}
+</style>
+</head>
+<body>
+
+<div id="loader">
+    <div class="spinner"></div>
+    <h2>Идет полная оригинальная проверка номеров...</h2>
+</div>
+
+<div class="box" id="mainBox">
+    <h1>Введите цифру</h1>
+    <input type="text" id="numberInput" placeholder="Введите цифру с # например #4">
+    <button onclick="checkNumber()">Проверить</button>
+    <div id="result"></div>
+</div>
+
+<script>
+setTimeout(() => {
+    document.getElementById("loader").style.display = "none";
+    document.getElementById("mainBox").style.display = "block";
+}, 3000);
+
+function checkNumber(){
+    let value = document.getElementById("numberInput").value.trim();
+    let result = document.getElementById("result");
+
+    result.innerHTML = "Идет верификация вашей цифры...";
+
+    setTimeout(() => {
+        if(value === "#1" || value === "#8"){
+            result.className = "success";
+            result.innerHTML = "Спасибо! Информация будет скинута вам в платформу Telegram.";
+        } else {
+            result.className = "error";
+            result.innerHTML = "Очень жаль, но цифра неверна. Проверьте и напишите еще раз.<br>-ERROR 450-";
+        }
+    }, 2000);
+}
+</script>
+
+</body>
+</html>
